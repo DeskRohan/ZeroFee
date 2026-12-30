@@ -196,6 +196,7 @@ export default function LandingPage() {
             <img
               src="/zerofeehero.png"
               alt="Students and teacher learning together"
+              fetchPriority="high"
               className="mx-auto w-full max-w-lg object-contain"
             />
           </div>

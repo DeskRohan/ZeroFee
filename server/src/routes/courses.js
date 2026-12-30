@@ -40,6 +40,7 @@ router.get('/', async (req, res, next) => {
       items.sort((a, b) => (b.totalLectures || 0) - (a.totalLectures || 0));
     }
 
+    res.set('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=600');
     return res.json({ courses: items.slice(0, maxLimit), total: items.length });
   } catch (err) {
     return next(err);
@@ -69,6 +70,7 @@ router.get('/:slug', async (req, res, next) => {
     const lectures = lecSnap.docs
       .map((d) => ({ id: d.id, ...d.data() }))
       .sort((a, b) => (a.order || 0) - (b.order || 0));
+    res.set('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=600');
     return res.json({ course, lectures });
   } catch (err) {
     return next(err);
