@@ -1,13 +1,14 @@
 import axios from 'axios';
 import { auth } from './firebase';
 
-const envApiUrl = import.meta.env.VITE_API_URL;
-if (!envApiUrl && import.meta.env.PROD) {
-  console.error('VITE_API_URL is missing in production!');
-}
+const baseURL = import.meta.env.PROD
+  ? '/api'
+  : import.meta.env.VITE_API_URL
+    ? `${import.meta.env.VITE_API_URL}/api`
+    : 'http://localhost:5000/api';
 
 export const api = axios.create({
-  baseURL: envApiUrl ? `${envApiUrl}/api` : '/api',
+  baseURL,
   timeout: 15000,
 });
 
