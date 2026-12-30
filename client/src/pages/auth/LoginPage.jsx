@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { getRedirectResult } from 'firebase/auth';
+import { auth } from '../../lib/firebase';
 import { useAuth, mapAuthError } from '../../context/AuthContext';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -26,8 +28,20 @@ export default function LoginPage() {
   const [serverError, setServerError] = useState('');
 
   useEffect(() => {
-    console.log('API URL:', import.meta.env.VITE_API_URL || '/api');
+    console.log('API URL:', import.meta.env.VITE_API_URL);
     console.log('Firebase project:', import.meta.env.VITE_FIREBASE_PROJECT_ID);
+
+    getRedirectResult(auth)
+      .then((res) => {
+        if (res?.user) {
+          addToast('Signed in with Google');
+          navigate(from, { replace: true });
+        }
+      })
+      .catch((err) => {
+        console.error('AUTH ERROR:', err?.code, err?.message, err);
+        setServerError(mapAuthError(err));
+      });
   }, []);
   const {
     register,
@@ -53,12 +67,13 @@ export default function LoginPage() {
   const handleGoogle = async () => {
     setServerError('');
     try {
-      await loginWithGoogle();
+      const res = await loginWithGoogle();
+      if (res?.redirected) return;
       addToast('Signed in with Google');
       navigate(from, { replace: true });
     } catch (err) {
       console.error('AUTH ERROR:', err?.code, err?.message, err);
-      setServerError(`Login failed: ${err?.code || err?.message || mapAuthError(err)}`);
+      setServerError(mapAuthError(err));
     }
   };
 

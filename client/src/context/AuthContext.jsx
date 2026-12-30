@@ -3,12 +3,14 @@ import {
   browserLocalPersistence,
   browserSessionPersistence,
   createUserWithEmailAndPassword,
+  getRedirectResult,
   onAuthStateChanged,
   sendEmailVerification,
   sendPasswordResetEmail,
   setPersistence,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile,
 } from 'firebase/auth';
@@ -82,7 +84,15 @@ export function AuthProvider({ children }) {
 
   const loginWithGoogle = async () => {
     await setPersistence(auth, browserLocalPersistence);
-    return signInWithPopup(auth, googleProvider);
+    try {
+      return await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/popup-closed-by-user') {
+        await signInWithRedirect(auth, googleProvider);
+        return { redirected: true };
+      }
+      throw err;
+    }
   };
 
   const resetPassword = (email) => sendPasswordResetEmail(auth, email);
