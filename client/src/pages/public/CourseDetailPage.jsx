@@ -10,6 +10,7 @@ import { CourseDescriptionMarkdown } from '../../components/ui/CourseDescription
 import { Card } from '../../components/ui/Card';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { useToast } from '../../components/ui/Toast';
+import { formatCourseCount, formatCourseTitle } from '../../lib/courseDisplay';
 
 export default function CourseDetailPage() {
   const { slug } = useParams();
@@ -99,7 +100,7 @@ export default function CourseDetailPage() {
                   <Badge variant="success">100% Free</Badge>
                   <Badge variant="neutral">{course.level}</Badge>
                 </div>
-                <h1 className="mt-4 text-3xl font-bold text-[#14142B]">{course.title}</h1>
+                <h1 className="mt-4 text-2xl font-bold text-[#14142B] sm:text-3xl">{formatCourseTitle(course.title)}</h1>
                 <div className="mt-4">
                   <div className={descExpanded ? '' : 'line-clamp-5'}>
                     <CourseDescriptionMarkdown content={course.descriptionMarkdown || course.description} />
@@ -121,7 +122,7 @@ export default function CourseDetailPage() {
             <div className="flex flex-wrap items-center gap-4 text-sm text-[#6B7280]">
               <span className="flex items-center gap-1.5">
                 <BookOpen className="h-4 w-4 text-[#2F6BFF]" aria-hidden="true" />
-                {lectures.length} lectures
+                {formatCourseCount({ ...course, totalLectures: lectures.length })}
               </span>
               <span className="flex items-center gap-1.5">
                 <Layers className="h-4 w-4 text-[#FF7A1A]" aria-hidden="true" />
