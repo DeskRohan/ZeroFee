@@ -17,7 +17,7 @@ const schema = z.object({
 });
 
 export default function LoginPage() {
-  const { login, loginWithGoogle } = useAuth();
+  const { user, loading, login, loginWithGoogle } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -28,9 +28,12 @@ export default function LoginPage() {
   const [serverError, setServerError] = useState('');
 
   useEffect(() => {
-    console.log('API URL:', import.meta.env.VITE_API_URL);
-    console.log('Firebase project:', import.meta.env.VITE_FIREBASE_PROJECT_ID);
+    if (!loading && user) {
+      navigate(from, { replace: true });
+    }
+  }, [user, loading, navigate, from]);
 
+  useEffect(() => {
     getRedirectResult(auth)
       .then((res) => {
         if (res?.user) {
