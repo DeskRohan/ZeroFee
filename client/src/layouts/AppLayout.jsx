@@ -98,7 +98,7 @@ export function AppLayout() {
   return (
     <div className="min-h-screen flex bg-[#F7F8FA]">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-[#E5E7EB] bg-white lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto">
+      <aside className="hidden w-64 shrink-0 border-r border-[#E5E7EB] bg-white lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:h-screen lg:overflow-y-auto">
         {sidebarContent}
       </aside>
 
@@ -111,7 +111,7 @@ export function AppLayout() {
       )}
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col min-w-0">
+      <div className="flex flex-1 flex-col min-w-0 lg:pl-64">
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
