@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { Logo } from '../components/ui/Logo';
 import { Button } from '../components/ui/Button';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 export function PublicLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { user, isAdmin } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const { pathname } = useLocation();
   const isLandingPage = pathname === '/';
   const menuRef = useRef(null);
@@ -46,6 +48,14 @@ export function PublicLayout() {
           <Logo />
 
           <div className="hidden items-center gap-3 md:flex">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] [corner-shape:squircle] border border-[#E5E7EB] bg-white text-[#14142B] hover:bg-[#F7F8FA]"
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
             {user ? (
               <>
                 {isAdmin && (
@@ -72,6 +82,14 @@ export function PublicLayout() {
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] [corner-shape:squircle] border border-[#E5E7EB] bg-white text-[#14142B]"
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
             {user ? (
               <Link
                 to="/app"

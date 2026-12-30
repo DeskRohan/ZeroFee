@@ -13,11 +13,14 @@ import {
   Shield,
   LogOut,
   Menu,
+  Moon,
+  Sun,
   User,
   X,
 } from 'lucide-react';
 import { Logo } from '../components/ui/Logo';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const NAV_ITEMS = [
   { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -29,6 +32,7 @@ const NAV_ITEMS = [
 export function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { profile, isAdmin, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -89,6 +93,14 @@ export function AppLayout() {
         </div>
         <button
           type="button"
+          onClick={toggleTheme}
+          className="mb-1 flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2 text-sm font-medium text-[#4B5563] hover:bg-[#F7F8FA]"
+        >
+          {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+          {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+        </button>
+        <button
+          type="button"
           onClick={handleLogout}
           className="flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2 text-sm font-medium text-[#DC2626] hover:bg-[#DC2626]/10"
         >
@@ -120,6 +132,14 @@ export function AppLayout() {
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E5E7EB] bg-white/95 px-4 backdrop-blur-md lg:hidden">
           <Logo />
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] [corner-shape:squircle] border border-[#E5E7EB] bg-white text-[#14142B]"
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
             <Link
               to="/app/courses"
               aria-label="Search courses"
