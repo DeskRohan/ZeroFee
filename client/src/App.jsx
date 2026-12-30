@@ -24,6 +24,7 @@ const RevisionPage = lazy(() => import('./pages/app/RevisionPage'));
 const BookmarksPage = lazy(() => import('./pages/app/BookmarksPage'));
 const StatsPage = lazy(() => import('./pages/app/StatsPage'));
 const SettingsPage = lazy(() => import('./pages/app/SettingsPage'));
+const MockInterviewPage = lazy(() => import('./pages/app/MockInterviewPage'));
 const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'));
 const AdminCourseFormPage = lazy(() => import('./pages/admin/AdminCourseFormPage'));
 
@@ -70,6 +71,7 @@ export default function App() {
                     <Route path="bookmarks" element={<BookmarksPage />} />
                     <Route path="stats" element={<StatsPage />} />
                     <Route path="settings" element={<SettingsPage />} />
+                    <Route path="interview" element={<MockInterviewPage />} />
                   </Route>
                 </Route>
 

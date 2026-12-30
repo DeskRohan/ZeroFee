@@ -7,6 +7,7 @@ import authRoutes from './routes/auth.js';
 import coursesRoutes from './routes/courses.js';
 import studentRoutes from './routes/student.js';
 import adminRoutes from './routes/admin.js';
+import interviewRoutes from './routes/interview.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -48,6 +49,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/courses', coursesRoutes);
 app.use('/api/student', studentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/interview', interviewRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

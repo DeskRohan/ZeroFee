@@ -26,6 +26,7 @@ const NAV_ITEMS = [
   { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/app/courses', label: 'Browse Courses', icon: BookOpen },
   { to: '/app/bookmarks', label: 'Bookmarks', icon: Bookmark },
+  { to: '/app/interview', label: 'Mock Interview', icon: Code2 },
   { to: '/app/settings', label: 'Settings', icon: Settings },
 ];
 
