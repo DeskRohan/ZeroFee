@@ -57,10 +57,11 @@ export function LinkButtons({ item, showPlatform = false }) {
           href={rawVideo}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-[8px] bg-[#2F6BFF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E56E6]"
+          aria-label="Watch lecture"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] [corner-shape:squircle] bg-[#2F6BFF] text-xs font-semibold text-white hover:bg-[#1E56E6] md:h-auto md:w-auto md:gap-1 md:px-3 md:py-1.5"
         >
           <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-          Watch
+          <span className="hidden md:inline">Watch</span>
         </a>
       )}
       {rawSolve && (
@@ -68,10 +69,11 @@ export function LinkButtons({ item, showPlatform = false }) {
           href={rawSolve}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-[8px] bg-[#16A34A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#15803D]"
+          aria-label={solveLabel}
+          className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] [corner-shape:squircle] bg-[#16A34A] text-xs font-semibold text-white hover:bg-[#15803D] md:h-auto md:w-auto md:gap-1 md:px-3 md:py-1.5"
         >
           <Code2 className="h-3 w-3" aria-hidden="true" />
-          {solveLabel}
+          <span className="hidden md:inline">{solveLabel}</span>
         </a>
       )}
       {!rawVideo && !rawSolve && rawResource && (
@@ -79,9 +81,10 @@ export function LinkButtons({ item, showPlatform = false }) {
           href={rawResource}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-[8px] bg-[#4B5563] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#374151]"
+          aria-label="Open resource"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] [corner-shape:squircle] bg-[#4B5563] text-xs font-semibold text-white hover:bg-[#374151] md:h-auto md:w-auto md:gap-1 md:px-3 md:py-1.5"
         >
-          Open
+          <span className="hidden md:inline">Open</span>
           <ExternalLink className="h-3 w-3" aria-hidden="true" />
         </a>
       )}

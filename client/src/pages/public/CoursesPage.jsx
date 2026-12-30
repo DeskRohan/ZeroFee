@@ -62,23 +62,8 @@ export default function CoursesPage() {
         </p>
       </div>
 
-      {/* Search */}
-      <div className="mb-8 squircle-lg border border-[#E5E7EB] bg-white p-4">
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#6B7280]" aria-hidden="true" />
-          <input
-            type="search"
-            aria-label="Search courses"
-            placeholder="Search courses..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full squircle-sm border border-[#E5E7EB] bg-white py-2 pl-9 pr-3 text-sm text-[#14142B] focus:border-[#2F6BFF] focus:outline-none"
-          />
-        </div>
-      </div>
-
       {isLoading ? (
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
           {[1, 2, 3, 4, 5].map((n) => (
             <CourseCardSkeleton key={n} />
           ))}
@@ -102,7 +87,7 @@ export default function CoursesPage() {
           }
         />
       ) : (
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
           {courses.map((course) => {
             const banner = course.bannerUrl || course.thumbnail;
             return (

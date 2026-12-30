@@ -132,7 +132,7 @@ export function AppLayout() {
               aria-label="Profile and settings"
               className="inline-flex h-10 w-10 items-center justify-center rounded-[14px] [corner-shape:squircle] bg-[#2F6BFF]/10 text-xs font-bold text-[#2F6BFF]"
             >
-              {(user?.displayName || user?.email || 'U').slice(0, 1).toUpperCase()}
+              {(profile?.name || profile?.email || 'U').slice(0, 1).toUpperCase()}
             </Link>
           </div>
         </header>
@@ -145,12 +145,11 @@ export function AppLayout() {
       {/* Mobile Fixed Bottom Nav */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid h-[68px] grid-cols-5 items-center border-t border-[#E5E7EB] bg-white px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-4 bottom-3 z-40 grid h-14 grid-cols-4 items-center rounded-full border border-[#E5E7EB] bg-white/95 px-1.5 shadow-[0_8px_24px_rgba(20,20,43,0.1)] backdrop-blur-md lg:hidden"
       >
         {[
           { to: '/app', label: 'Home', icon: Home, end: true },
           { to: '/app/courses', label: 'Courses', icon: BookOpen },
-          { to: '/app/courses?search=DSA', label: 'DSA', icon: Code2 },
           { to: '/app/bookmarks', label: 'Bookmarks', icon: Bookmark },
           { to: '/app/settings', label: 'Profile', icon: User },
         ].map(({ to, label, icon: Icon, end }) => (
@@ -159,12 +158,12 @@ export function AppLayout() {
             to={to}
             end={end}
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 rounded-[12px] [corner-shape:squircle] py-1.5 text-[11px] font-semibold transition-colors ${
+              `flex flex-col items-center justify-center gap-0.5 rounded-full py-1 text-[10px] font-semibold transition-colors ${
                 isActive ? 'bg-[#2F6BFF]/10 text-[#2F6BFF]' : 'text-[#6B7280]'
               }`
             }
           >
-            <Icon className="h-5 w-5" />
+            <Icon className="h-4 w-4" />
             <span>{label}</span>
           </NavLink>
         ))}
