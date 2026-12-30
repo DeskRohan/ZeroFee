@@ -9,6 +9,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Skeleton, CourseCardSkeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
+import { formatCourseCount, formatCourseTitle } from '../../lib/courseDisplay';
 
 const CATEGORIES = ['All', 'DSA', 'Development', 'Core CS', 'System Design', 'DevOps'];
 const LEVELS = ['All', 'Beginner', 'Intermediate', 'Beginner to Pro'];
@@ -127,12 +128,12 @@ export default function CoursesPage() {
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="tabular-nums text-xs font-semibold text-[#6B7280]">
-                      {course.totalLectures || 0} lectures
+                      {formatCourseCount(course)}
                     </span>
                     <Badge variant="success">FREE</Badge>
                   </div>
                   <h2 className="mt-2 line-clamp-2 text-base font-bold text-[#14142B]">
-                    {course.title}
+                    {formatCourseTitle(course.title)}
                   </h2>
                 </div>
                 <div className="mt-4 pt-2">

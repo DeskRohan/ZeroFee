@@ -3,13 +3,17 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   BookOpen,
+  Code2,
+  Home,
   RotateCcw,
   Bookmark,
   BarChart3,
+  Search,
   Settings,
   Shield,
   LogOut,
   Menu,
+  User,
   X,
 } from 'lucide-react';
 import { Logo } from '../components/ui/Logo';
@@ -112,10 +116,59 @@ export function AppLayout() {
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col min-w-0 lg:pl-64">
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        {/* Mobile Slim Top Bar */}
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E5E7EB] bg-white/95 px-4 backdrop-blur-md lg:hidden">
+          <Logo />
+          <div className="flex items-center gap-2">
+            <Link
+              to="/app/courses"
+              aria-label="Search courses"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] [corner-shape:squircle] border border-[#E5E7EB] bg-white text-[#14142B]"
+            >
+              <Search className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/app/settings"
+              aria-label="Profile and settings"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[14px] [corner-shape:squircle] bg-[#2F6BFF]/10 text-xs font-bold text-[#2F6BFF]"
+            >
+              {(user?.displayName || user?.email || 'U').slice(0, 1).toUpperCase()}
+            </Link>
+          </div>
+        </header>
+
+        <main className="flex-1 p-4 pb-[88px] sm:p-6 sm:pb-[88px] lg:p-8 lg:pb-8">
           <Outlet />
         </main>
       </div>
+
+      {/* Mobile Fixed Bottom Nav */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed inset-x-0 bottom-0 z-40 grid h-[68px] grid-cols-5 items-center border-t border-[#E5E7EB] bg-white px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
+      >
+        {[
+          { to: '/app', label: 'Home', icon: Home, end: true },
+          { to: '/app/courses', label: 'Courses', icon: BookOpen },
+          { to: '/app/courses?search=DSA', label: 'DSA', icon: Code2 },
+          { to: '/app/bookmarks', label: 'Bookmarks', icon: Bookmark },
+          { to: '/app/settings', label: 'Profile', icon: User },
+        ].map(({ to, label, icon: Icon, end }) => (
+          <NavLink
+            key={label}
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              `flex flex-col items-center justify-center gap-0.5 rounded-[12px] [corner-shape:squircle] py-1.5 text-[11px] font-semibold transition-colors ${
+                isActive ? 'bg-[#2F6BFF]/10 text-[#2F6BFF]' : 'text-[#6B7280]'
+              }`
+            }
+          >
+            <Icon className="h-5 w-5" />
+            <span>{label}</span>
+          </NavLink>
+        ))}
+      </nav>
     </div>
   );
 }
