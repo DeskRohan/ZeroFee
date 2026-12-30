@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -24,6 +24,11 @@ export default function LoginPage() {
     : '/app';
 
   const [serverError, setServerError] = useState('');
+
+  useEffect(() => {
+    console.log('API URL:', import.meta.env.VITE_API_URL || '/api');
+    console.log('Firebase project:', import.meta.env.VITE_FIREBASE_PROJECT_ID);
+  }, []);
   const {
     register,
     handleSubmit,
@@ -40,7 +45,8 @@ export default function LoginPage() {
       addToast('Signed in successfully');
       navigate(from, { replace: true });
     } catch (err) {
-      setServerError(mapAuthError(err));
+      console.error('AUTH ERROR:', err?.code, err?.message, err);
+      setServerError(`Login failed: ${err?.code || err?.message || mapAuthError(err)}`);
     }
   };
 
@@ -51,7 +57,8 @@ export default function LoginPage() {
       addToast('Signed in with Google');
       navigate(from, { replace: true });
     } catch (err) {
-      setServerError(mapAuthError(err));
+      console.error('AUTH ERROR:', err?.code, err?.message, err);
+      setServerError(`Login failed: ${err?.code || err?.message || mapAuthError(err)}`);
     }
   };
 

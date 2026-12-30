@@ -31,7 +31,8 @@ export default function SignupPage() {
       await signup(values.name, values.email, values.password);
       navigate('/verify-email', { state: location.state, replace: true });
     } catch (err) {
-      setServerError(mapAuthError(err));
+      console.error('AUTH ERROR:', err?.code, err?.message, err);
+      setServerError(`Login failed: ${err?.code || err?.message || mapAuthError(err)}`);
     }
   };
 
@@ -42,7 +43,8 @@ export default function SignupPage() {
       const from = location.state?.from?.pathname || '/app';
       navigate(from, { replace: true });
     } catch (err) {
-      setServerError(mapAuthError(err));
+      console.error('AUTH ERROR:', err?.code, err?.message, err);
+      setServerError(`Login failed: ${err?.code || err?.message || mapAuthError(err)}`);
     }
   };
 
