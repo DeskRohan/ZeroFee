@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect x="4" y="4" width="1016" height="1016" rx="280" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="8"/>
+  <!-- proper circle zero -->
+  <circle cx="465" cy="512" r="295" fill="none" stroke="#2F6BFF" stroke-width="110"/>
+  <!-- slash with white gap, gently slides -->
+  <g>
+    <line x1="700" y1="277" x2="230" y2="747" stroke="#FFFFFF" stroke-width="185" stroke-linecap="round"/>
+    <line x1="700" y1="277" x2="230" y2="747" stroke="#2F6BFF" stroke-width="95" stroke-linecap="round"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; 18 -18; 0 0; -18 18; 0 0" dur="2.4s" repeatCount="indefinite"/>
+  </g>
+  <!-- orange dot pulse -->
+  <circle cx="835" cy="835" r="70" fill="#FF7A1A">
+    <animate attributeName="r" values="70;88;70" dur="1.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.75;1" dur="1.2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

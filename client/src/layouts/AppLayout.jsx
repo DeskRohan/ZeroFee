@@ -1,0 +1,121 @@
+import { useState } from 'react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  BookOpen,
+  RotateCcw,
+  Bookmark,
+  BarChart3,
+  Settings,
+  Shield,
+  LogOut,
+  Menu,
+  X,
+} from 'lucide-react';
+import { Logo } from '../components/ui/Logo';
+import { useAuth } from '../context/AuthContext';
+
+const NAV_ITEMS = [
+  { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/app/courses', label: 'Browse Courses', icon: BookOpen },
+  { to: '/app/bookmarks', label: 'Bookmarks', icon: Bookmark },
+  { to: '/app/settings', label: 'Settings', icon: Settings },
+];
+
+export function AppLayout() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { profile, isAdmin, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/');
+  };
+
+  const sidebarContent = (
+    <div className="flex h-full flex-col justify-between p-4">
+      <div>
+        <div className="mb-6 flex items-center justify-between px-2">
+          <Logo />
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close sidebar"
+            className="cursor-pointer rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F7F8FA] lg:hidden"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <nav aria-label="Student navigation" className="space-y-1">
+          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              onClick={() => setSidebarOpen(false)}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-[#2F6BFF]/10 text-[#2F6BFF]'
+                    : 'text-[#4B5563] hover:bg-[#F7F8FA] hover:text-[#14142B]'
+                }`
+              }
+            >
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {label}
+            </NavLink>
+          ))}
+          {isAdmin && (
+            <NavLink
+              to="/admin"
+              onClick={() => setSidebarOpen(false)}
+              className="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium text-[#FF7A1A] hover:bg-[#FF7A1A]/10"
+            >
+              <Shield className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Admin Panel
+            </NavLink>
+          )}
+        </nav>
+      </div>
+
+      <div className="border-t border-[#E5E7EB] pt-4">
+        <div className="mb-3 px-2">
+          <p className="truncate text-sm font-semibold text-[#14142B]">{profile?.name || 'Learner'}</p>
+          <p className="truncate text-xs text-[#6B7280]">{profile?.email}</p>
+        </div>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2 text-sm font-medium text-[#DC2626] hover:bg-[#DC2626]/10"
+        >
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+          Sign out
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen flex bg-[#F7F8FA]">
+      {/* Desktop Sidebar */}
+      <aside className="hidden w-64 shrink-0 border-r border-[#E5E7EB] bg-white lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto">
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile Sidebar */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div className="fixed inset-0 bg-[#14142B]/40" onClick={() => setSidebarOpen(false)} />
+          <aside className="relative z-10 w-64 bg-white shadow-xl">{sidebarContent}</aside>
+        </div>
+      )}
+
+      {/* Main Content */}
+      <div className="flex flex-1 flex-col min-w-0">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
