@@ -34,7 +34,9 @@ export default function CoursesPage() {
     },
   });
 
-  const courses = data || [];
+  const courses = [...(data || [])].sort((a, b) =>
+    (a.title || '').localeCompare(b.title || '')
+  );
 
   const { data: enrollmentsData } = useQuery({
     queryKey: ['enrollments'],
