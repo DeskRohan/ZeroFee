@@ -84,15 +84,7 @@ export function AuthProvider({ children }) {
 
   const loginWithGoogle = async () => {
     await setPersistence(auth, browserLocalPersistence);
-    try {
-      return await signInWithPopup(auth, googleProvider);
-    } catch (err) {
-      if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/popup-closed-by-user') {
-        await signInWithRedirect(auth, googleProvider);
-        return { redirected: true };
-      }
-      throw err;
-    }
+    return signInWithPopup(auth, googleProvider);
   };
 
   const resetPassword = (email) => sendPasswordResetEmail(auth, email);
