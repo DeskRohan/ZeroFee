@@ -13,6 +13,7 @@ const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
   process.env.CLIENT_URL,
+  'https://zerofee-learn.vercel.app',
   'https://zerofee-chi.vercel.app',
   'http://localhost:5173',
 ].filter(Boolean);
